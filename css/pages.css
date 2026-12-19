@@ -84,7 +84,8 @@
 }
 
 #features-panel {
-  max-height: min(78vh, 42rem);
+  max-height: calc(100vh - var(--dev-banner-height, 2.5rem) - 5.75rem);
+  max-height: calc(100dvh - var(--dev-banner-height, 2.5rem) - 5.75rem);
   overflow-y: auto;
 }
 
@@ -5341,6 +5342,11 @@ body.lightbox-open {
 
   .nav-group[data-open="true"] .nav-panel {
     display: block;
+  }
+
+  #features-panel {
+    max-height: none;
+    overflow: visible;
   }
 
   .nav-panel__grid {
