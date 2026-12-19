@@ -168,6 +168,51 @@
     window.setTimeout(showEoiAlreadyRegisteredNotice, 0);
   }
 
+  /* Lazy screenshots can change page height after the browser jumps to a hash.
+     Keep the target aligned until those images settle, unless the visitor scrolls. */
+  (function alignHashTarget() {
+    var hash = window.location.hash;
+    if (!hash || hash === "#" || hash === "#register-interest") return;
+    if (/^#trainee-step-\d+$/.test(hash)) return;
+
+    var id = decodeURIComponent(hash.slice(1));
+    if (!id || !document.getElementById(id)) return;
+
+    var userMoved = false;
+    function markUserMoved() {
+      userMoved = true;
+    }
+    window.addEventListener("wheel", markUserMoved, { passive: true, once: true });
+    window.addEventListener("touchmove", markUserMoved, { passive: true, once: true });
+    window.addEventListener("keydown", function (event) {
+      if (
+        event.key === "PageDown" ||
+        event.key === "PageUp" ||
+        event.key === "Home" ||
+        event.key === "End" ||
+        event.key === " " ||
+        event.key === "ArrowDown" ||
+        event.key === "ArrowUp"
+      ) {
+        markUserMoved();
+      }
+    });
+
+    function align() {
+      if (userMoved) return;
+      var target = document.getElementById(id);
+      if (!target) return;
+      target.scrollIntoView({ block: "start", behavior: "auto" });
+    }
+
+    align();
+    window.addEventListener("load", align);
+    Array.prototype.forEach.call(document.images, function (img) {
+      if (!img.complete) img.addEventListener("load", align);
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+  })();
+
   /* ---------- Dropdown navigation ---------- */
 
   var menu = document.querySelector("[data-nav-menu]");

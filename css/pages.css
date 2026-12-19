@@ -1597,7 +1597,7 @@
 .page-section--leave-policy .shot-grid--hero-stack > .shot--full {
   grid-column: auto;
   max-width: min(100%, 1024px) !important;
-  width: fit-content;
+  width: min(100%, 1024px);
   margin-inline: auto;
 }
 
@@ -1645,7 +1645,7 @@
 .page-section--leave-mfa .shot-grid--hero-stack > .shot--full {
   grid-column: auto;
   max-width: min(100%, 1024px) !important;
-  width: fit-content;
+  width: min(100%, 1024px);
   margin-inline: auto;
 }
 
