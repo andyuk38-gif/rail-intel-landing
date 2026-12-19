@@ -102,8 +102,8 @@ export const seoExtensions = {
   "leave-absence": {
     seoTitle: "Rail Leave & Absence Software | Entitlements with Audit Trail",
     seoDescription:
-      "Track rail leave entitlements, sickness and absence with manager approval, balances on the employee record and reporting that sits beside competence data.",
-    seoKeywords: "rail leave absence, driver absence management, competence return to work, safety critical absence",
+      "Track rail leave entitlements, sickness and absence with manager approval, balances on the employee record and reporting that sits beside competence data. Managing for Attendance is fully flexible: set your parameters and the system monitors sickness.",
+    seoKeywords: "rail leave absence, driver absence management, managing for attendance, competence return to work, safety critical absence",
     faq: [
       {
         question: "Can an employee request leave?",
@@ -126,9 +126,19 @@ export const seoExtensions = {
           "Yes. Employees raise requests; assessing managers approve according to permissions, with email notification and a full audit trail on the record.",
       },
       {
+        question: "How does Managing for Attendance work?",
+        answer:
+          "Managing for Attendance is fully flexible. You set your company parameters — days in a row, incidents within a period, days in a rolling window, and how long a completed stage stays current — and the system monitors sickness against them. When a trigger is reached, the driver manager is emailed and the employee receives the Stage 1 letter.",
+      },
+      {
+        question: "Can we change the Managing for Attendance triggers?",
+        answer:
+          "Yes. The triggers apply to your company only. You set the parameters, save them, and Rail Intel monitors attendance against those settings. Stage 1 is informal; later stages follow the same company expiry and notice rules.",
+      },
+      {
         question: "Is Leave & Absence part of core Rail Intel or a purchased add-on?",
         answer:
-          "Leave & Absence is a purchased add-on module, not part of core Rail Intel CMS. Core covers competency, medicals and workforce records; this module adds entitlements, leave requests, approval workflow and absence reporting on the same employee record when you activate it from the in-app Add-ons library. Like other add-ons, it can be trialled for 14 days or subscribed annually.",
+          "Leave & Absence is a purchased add-on module, not part of core Rail Intel CMS. Core covers competency, medicals and workforce records; this module adds entitlements, leave requests, approval workflow, absence reporting and Managing for Attendance on the same employee record when you activate it from the in-app Add-ons library. Like other add-ons, it can be trialled for 14 days or subscribed annually.",
       },
     ],
     relatedLinks: [

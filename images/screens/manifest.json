@@ -151,6 +151,18 @@
     "width": 1024,
     "height": 904
   },
+  "images/screens/leave-absence/leave-absence-mfa-config.png": {
+    "width": 2048,
+    "height": 1080
+  },
+  "images/screens/leave-absence/leave-absence-mfa-stage1-letter.png": {
+    "width": 1520,
+    "height": 1306
+  },
+  "images/screens/leave-absence/leave-absence-mfa-stage1-manager.png": {
+    "width": 1520,
+    "height": 1493
+  },
   "images/screens/leave-absence/leave-absence-entitlements-dark.png": {
     "width": 1024,
     "height": 679

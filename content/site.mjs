@@ -898,6 +898,60 @@ export const addons = [
           },
         ],
       },
+      {
+        id: "managing-for-attendance",
+        heading: "Managing for Attendance",
+        headingBadge: "Fully flexible",
+        mod: "leave-mfa",
+        crispShots: true,
+        shotGrid: "hero-stack",
+        body: [
+          "Managing for Attendance is fully flexible. Set your parameters and the system will monitor sickness against them. Each company chooses its own triggers: consecutive days, separate incidents in a period, days in a rolling window, and how long a completed stage stays current.",
+          "When sickness reaches a trigger, Rail Intel emails the driver manager and sends the employee the Stage 1 letter. After the meeting is marked complete, that stage stays current for the expiry you set. A further trigger inside that period opens the next stage. A trigger after the expiry starts again at Stage 1.",
+        ],
+        bulletTiles: true,
+        bullets: [
+          "**Fully flexible** company triggers, saved for this company only.",
+          "**Set your parameters** for days in a row, incidents, rolling days and stage expiry.",
+          "**The system monitors** every sickness record against those settings.",
+          "**Automated emails** tell the driver manager and send the employee the Stage 1 letter.",
+        ],
+        shots: [
+          {
+            src: "images/screens/leave-absence/leave-absence-mfa-config.png",
+            caption: "Set your Managing for Attendance parameters. The system monitors sickness against them.",
+            alt: "Managing for Attendance configuration with company sickness triggers.",
+            full: true,
+            bordered: true,
+          },
+        ],
+      },
+      {
+        id: "mfa-stage-1-letter",
+        heading: "Automated Stage 1 emails",
+        mod: "leave-mfa",
+        crispShots: true,
+        shotGrid: "hero-stack",
+        body: [
+          "The Stage 1 letter is generated from the company template and sent automatically. The driver manager receives the matching Stage 1 email so the meeting can be arranged, held and marked complete on the employee record.",
+        ],
+        shots: [
+          {
+            src: "images/screens/leave-absence/leave-absence-mfa-stage1-manager.png",
+            caption: "Automated Stage 1 email to the driver manager.",
+            alt: "Automated Managing for Attendance Stage 1 email sent to the driver manager.",
+            full: true,
+            bordered: true,
+          },
+          {
+            src: "images/screens/leave-absence/leave-absence-mfa-stage1-letter.png",
+            caption: "Stage 1 letter sent automatically to the employee.",
+            alt: "Stage 1 Managing for Attendance letter sent automatically to the employee.",
+            full: true,
+            bordered: true,
+          },
+        ],
+      },
     ],
   },
 
@@ -2003,6 +2057,15 @@ export const featureGroups = [
       "Assessors, managers and administrators can work in the language that suits their team. Choose a language at sign-in, or switch anytime from the header.",
     hideHeroActions: true,
     sections: [],
+  },
+];
+
+/* Features dropdown items that live on another page rather than a core feature URL. */
+export const featureNavExtras = [
+  {
+    name: "Managing for Attendance",
+    summary: "Fully flexible sickness triggers. Set your parameters and the system monitors attendance.",
+    href: "products/leave-absence.html#managing-for-attendance",
   },
 ];
 

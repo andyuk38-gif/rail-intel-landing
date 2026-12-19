@@ -11,7 +11,7 @@ import { createHash } from "crypto";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
-import { site, products, upcomingProducts, addons, capacityAddons, featureGroups, security, privacy, contact, getStarted, languages } from "../content/site.mjs";
+import { site, products, upcomingProducts, addons, capacityAddons, featureGroups, featureNavExtras, security, privacy, contact, getStarted, languages } from "../content/site.mjs";
 import { renderEoiWidget } from "../content/eoi-widget.mjs";
 import { homeGallery } from "../content/home-gallery.mjs";
 import {
@@ -228,11 +228,14 @@ ${renderNavItems(base, items)}
     href: `products/${addon.slug}.html`,
   }));
 
-  const featureItems = featureGroups.map((featureGroup) => ({
-    name: featureGroup.name,
-    summary: featureGroup.summary,
-    href: `features/${featureGroup.slug}.html`,
-  }));
+  const featureItems = [
+    ...featureGroups.map((featureGroup) => ({
+      name: featureGroup.name,
+      summary: featureGroup.summary,
+      href: `features/${featureGroup.slug}.html`,
+    })),
+    ...(featureNavExtras || []),
+  ];
 
   const productPanel = `
           <div class="nav-group" data-nav-group data-open="false">

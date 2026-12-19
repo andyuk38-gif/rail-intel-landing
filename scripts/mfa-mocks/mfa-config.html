@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Managing for Attendance configuration</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e8edf5;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      width: 1024px;
+      padding: 18px 16px 20px;
+      background: #e6ebf3;
+    }
+    .panel {
+      overflow: hidden;
+      border: 1px solid #dbe3ee;
+      border-radius: 22px;
+      background: #f4f7fb;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    .head {
+      padding: 18px 22px 16px;
+      border-bottom: 1px solid #e8edf4;
+      background: linear-gradient(105deg, #ffe8d6 0%, #fff1e6 38%, #fff8f3 72%, #ffffff 100%);
+    }
+    .kicker {
+      margin: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #c2410c;
+    }
+    h1 {
+      margin: 6px 0 0;
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+    .lead {
+      margin: 8px 0 0;
+      max-width: 920px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #475569;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 16px;
+    }
+    .card {
+      border: 1px solid #dbe3ee;
+      border-radius: 16px;
+      background: #eef2f7;
+      padding: 16px 16px 15px;
+    }
+    .card--accent {
+      border-color: #f6b27a;
+      background: #ffedd9;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .card p {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #475569;
+    }
+    .card--accent p { color: #7c2d12; }
+    .fields {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .fields--two { grid-template-columns: 1fr 1fr; }
+    .fields--half { max-width: 48%; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 650;
+      color: #0f172a;
+    }
+    .input {
+      display: flex;
+      align-items: center;
+      margin-top: 5px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid #d7dee8;
+      border-radius: 12px;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="panel">
+      <header class="head">
+        <p class="kicker">MFA Configuration</p>
+        <h1>Managing for Attendance</h1>
+        <p class="lead">These triggers apply to this company only. A driver manager is emailed when sickness reaches a trigger. After a meeting is completed, that stage stays current for the expiry below. A further trigger inside that period opens the next stage and replaces the expiry. A trigger after the expiry starts again at Stage 1.</p>
+      </header>
+      <div class="grid">
+        <article class="card">
+          <h2>Days in a row</h2>
+          <p>One sickness spell of this many days, one day after another.</p>
+          <div class="fields">
+            <label>Days<div class="input">5</div></label>
+          </div>
+        </article>
+        <article class="card card--accent">
+          <h2>Incidents within a period</h2>
+          <p>Any 2 separate sickness incidents within 13 weeks. Each absence counts as one incident, however many days it lasts.</p>
+          <div class="fields fields--two">
+            <label>Incidents<div class="input">2</div></label>
+            <label>Within weeks<div class="input">13</div></label>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Days in a rolling period</h2>
+          <p>10 sickness days inside 365 days.</p>
+          <div class="fields fields--two">
+            <label>Days<div class="input">10</div></label>
+            <label>Rolling period (days)<div class="input">365</div></label>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Stage stays current</h2>
+          <p>After a meeting is completed, the next trigger within this many days opens the following stage. After that, it returns to Stage 1.</p>
+          <div class="fields fields--half">
+            <label>Days<div class="input">365</div></label>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
