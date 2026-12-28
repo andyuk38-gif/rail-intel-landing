@@ -877,7 +877,13 @@ function renderViewerGallery(section, base) {
   const shots = section.shots || [];
   const count = shots.length;
   const sidebar = section.viewerLayout === "sidebar";
-  const viewerClass = ["shot-viewer", "reveal", sidebar ? "shot-viewer--sidebar" : null]
+  const showcase = section.viewerLayout === "showcase";
+  const viewerClass = [
+    "shot-viewer",
+    "reveal",
+    sidebar ? "shot-viewer--sidebar" : null,
+    showcase ? "shot-viewer--showcase" : null,
+  ]
     .filter(Boolean)
     .join(" ");
   const autoAttr = section.viewerAuto === false ? ' data-shot-auto="off"' : "";
@@ -965,7 +971,10 @@ function renderViewerGallery(section, base) {
     .join("\n");
 
   const railHidden = count < 2 ? ' hidden aria-hidden="true"' : "";
-  const partnerHtml = sidebar && section.viewerPartner ? renderViewerPartner(section.viewerPartner, base) : "";
+  const partnerHtml =
+    (sidebar || showcase) && section.viewerPartner
+      ? renderViewerPartner(section.viewerPartner, base)
+      : "";
 
   const coreHtml = `        <div class="shot-viewer__rail"${railHidden}>
           <button type="button" class="shot-viewer__nav" data-shot-viewer-prev aria-label="Previous screenshot">
@@ -990,6 +999,13 @@ ${frames}
         <div class="shot-viewer__cluster">
 ${coreHtml}
         </div>${partnerHtml}
+      </div>`;
+  }
+
+  if (showcase) {
+    return `      <div class="${viewerClass}" data-shot-viewer${autoAttr} data-shot-count="${count}" tabindex="0">
+${partnerHtml}
+${coreHtml}
       </div>`;
   }
 
@@ -3781,7 +3797,7 @@ ${
   security.entraId
     ? `
     <section class="page-section page-section--viewer${security.entraId.leadFullWidth ? " page-section--wide" : ""}">
-      <div class="container container--showcase">
+      <div class="container container--showcase container--showcase-xl">
         <div class="page-section__head${security.entraId.leadFullWidth ? " page-section__head--wide" : ""}">
           <h2>${esc(security.entraId.heading)}</h2>
           <p>${esc(security.entraId.lead)}</p>

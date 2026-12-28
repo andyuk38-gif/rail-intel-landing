@@ -35,8 +35,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=177491522" />
-  <link rel="stylesheet" href="css/pages.css?v=177491522" />
+  <link rel="stylesheet" href="css/style.css?v=202953911" />
+  <link rel="stylesheet" href="css/pages.css?v=202953911" />
   <style>
     /* Critical: keep under-dev banner visible even if stylesheet is cached */
     .site-chrome { position: fixed; top: 0; left: 0; right: 0; z-index: 200; }
@@ -375,7 +375,7 @@
     </section>
 
     <section class="page-section page-section--viewer page-section--wide">
-      <div class="container container--showcase">
+      <div class="container container--showcase container--showcase-xl">
         <div class="page-section__head page-section__head--wide">
           <h2>Microsoft Entra ID sign-in</h2>
           <p>For operators on Microsoft 365, Rail Intel can delegate primary sign-in to your organisation’s Entra ID directory. Microsoft proves the work account; Rail Intel still only admits people who already exist as users on that company code.</p>
@@ -398,11 +398,35 @@
             Use email and password instead remains on the sign-in page for contractors, shared accounts or anyone not on your Microsoft tenant.
           </li>
         </ul>
-      <div class="shot-viewer reveal shot-viewer--sidebar" data-shot-viewer data-shot-count="2" tabindex="0">
-        <div class="shot-viewer__cluster">
+      <div class="shot-viewer reveal shot-viewer--showcase" data-shot-viewer data-shot-count="2" tabindex="0">
+
+        <aside class="shot-viewer__partner" aria-label="Microsoft Entra ID">
+          <div class="shot-viewer__partner-content">
+            <div class="shot-viewer__partner-head">
+              <div class="shot-viewer__partner-mark">
+                <img
+                  src="images/security/entra-id.svg?v=202953911"
+                  alt=""
+                  width="72"
+                  height="72"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="shot-viewer__partner-intro">
+                <p class="shot-viewer__partner-kicker">Enterprise identity</p>
+                <h3 class="shot-viewer__partner-title">Microsoft Entra ID</h3>
+              </div>
+            </div>
+            <p class="shot-viewer__partner-body">Entra ID is the Microsoft cloud directory behind Microsoft 365 and Azure. Rail Intel uses standard OpenID Connect sign-in against your tenant — we never store your users’ Microsoft passwords.</p>
+
+            <p class="shot-viewer__partner-note">The person’s work email must already match a Rail Intel user on the same company code. Microsoft sign-in does not create accounts by itself.</p>
+          </div>
+
+        </aside>
         <div class="shot-viewer__rail">
           <button type="button" class="shot-viewer__nav" data-shot-viewer-prev aria-label="Previous screenshot">
-            <span aria-hidden="true">↑</span>
+            <span aria-hidden="true">←</span>
           </button>
           <div class="shot-viewer__tiles" data-shot-viewer-tiles role="tablist" aria-label="Screenshots">
             <button
@@ -431,7 +455,7 @@
             </button>
           </div>
           <button type="button" class="shot-viewer__nav" data-shot-viewer-next aria-label="Next screenshot">
-            <span aria-hidden="true">↓</span>
+            <span aria-hidden="true">→</span>
           </button>
         </div>
         <div class="shot-viewer__shell">
@@ -446,10 +470,10 @@
           <div class="shot-viewer__frame-inner">
             <img
               class="shot-viewer__image"
-              src="images/screens/main-sys/login-screen-entra-sso.png?v=177491522"
+              src="images/screens/main-sys/login-screen-entra-sso.png?v=202953911"
               alt="When Entra sign-in is enabled, users enter the company code and choose Sign in with Microsoft."
-              width="280"
-              height="456"
+              width="560"
+              height="911"
               loading="eager"
               decoding="async"
             />
@@ -464,10 +488,10 @@
           <div class="shot-viewer__frame-inner">
             <img
               class="shot-viewer__image"
-              src="images/screens/main-sys/security-entra-microsoft-sign-in.png?v=177491522"
+              src="images/screens/main-sys/security-entra-microsoft-sign-in.png?v=202953911"
               alt="System administrators enable Microsoft sign-in and link the Entra Tenant ID in Administration → Security."
-              width="320"
-              height="210"
+              width="640"
+              height="420"
               loading="lazy"
               decoding="async"
             />
@@ -475,31 +499,6 @@
         </figure>
           </div>
         </div>
-        </div>
-        <aside class="shot-viewer__partner" aria-label="Microsoft Entra ID">
-          <div class="shot-viewer__partner-content">
-            <div class="shot-viewer__partner-head">
-              <div class="shot-viewer__partner-mark">
-                <img
-                  src="images/security/entra-id.svg?v=177491522"
-                  alt=""
-                  width="72"
-                  height="72"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="shot-viewer__partner-intro">
-                <p class="shot-viewer__partner-kicker">Enterprise identity</p>
-                <h3 class="shot-viewer__partner-title">Microsoft Entra ID</h3>
-              </div>
-            </div>
-            <p class="shot-viewer__partner-body">Entra ID is the Microsoft cloud directory behind Microsoft 365 and Azure. Rail Intel uses standard OpenID Connect sign-in against your tenant — we never store your users’ Microsoft passwords.</p>
-
-            <p class="shot-viewer__partner-note">The person’s work email must already match a Rail Intel user on the same company code. Microsoft sign-in does not create accounts by itself.</p>
-          </div>
-
-        </aside>
       </div>
       </div>
     </section>
@@ -608,7 +607,7 @@
           <div class="shot-viewer__frame-inner">
             <img
               class="shot-viewer__image"
-              src="images/screens/main-sys/login-screen-portrait.png?v=177491522"
+              src="images/screens/main-sys/login-screen-portrait.png?v=202953911"
               alt="Sign-in with company code, email and password."
               width="280"
               height="456"
@@ -626,7 +625,7 @@
           <div class="shot-viewer__frame-inner">
             <img
               class="shot-viewer__image"
-              src="images/screens/main-sys/login-authenticator-code.png?v=177491522"
+              src="images/screens/main-sys/login-authenticator-code.png?v=202953911"
               alt="Authenticator code challenge at sign-in."
               width="198"
               height="384"
@@ -644,7 +643,7 @@
           <div class="shot-viewer__frame-inner">
             <img
               class="shot-viewer__image"
-              src="images/screens/main-sys/account-two-factor.png?v=177491522"
+              src="images/screens/main-sys/account-two-factor.png?v=202953911"
               alt="Re-enrol authenticator and manage trusted devices."
               width="268"
               height="415"
@@ -661,7 +660,7 @@
             <div class="shot-viewer__partner-head">
               <div class="shot-viewer__partner-mark">
                 <img
-                  src="images/security/auth-apps/google-authenticator.png?v=177491522"
+                  src="images/security/auth-apps/google-authenticator.png?v=202953911"
                   alt=""
                   width="72"
                   height="72"
@@ -688,7 +687,7 @@
           </div>
           <div class="shot-viewer__partner-icons" aria-label="Supported authenticator apps">
             <img
-              src="images/security/auth-apps/google-authenticator.png?v=177491522"
+              src="images/security/auth-apps/google-authenticator.png?v=202953911"
               alt="Google Authenticator"
               title="Google Authenticator"
               width="32"
@@ -697,7 +696,7 @@
               decoding="async"
             />
             <img
-              src="images/security/auth-apps/microsoft-authenticator.png?v=177491522"
+              src="images/security/auth-apps/microsoft-authenticator.png?v=202953911"
               alt="Microsoft Authenticator"
               title="Microsoft Authenticator"
               width="32"
@@ -706,7 +705,7 @@
               decoding="async"
             />
             <img
-              src="images/security/auth-apps/authy.png?v=177491522"
+              src="images/security/auth-apps/authy.png?v=202953911"
               alt="Authy"
               title="Authy"
               width="32"
@@ -715,7 +714,7 @@
               decoding="async"
             />
             <img
-              src="images/security/auth-apps/1password.png?v=177491522"
+              src="images/security/auth-apps/1password.png?v=202953911"
               alt="1Password"
               title="1Password"
               width="32"
@@ -724,7 +723,7 @@
               decoding="async"
             />
             <img
-              src="images/security/auth-apps/bitwarden.png?v=177491522"
+              src="images/security/auth-apps/bitwarden.png?v=202953911"
               alt="Bitwarden"
               title="Bitwarden"
               width="32"
@@ -733,7 +732,7 @@
               decoding="async"
             />
             <img
-              src="images/security/auth-apps/duo-mobile.png?v=177491522"
+              src="images/security/auth-apps/duo-mobile.png?v=202953911"
               alt="Duo Mobile"
               title="Duo Mobile"
               width="32"
@@ -742,7 +741,7 @@
               decoding="async"
             />
             <img
-              src="images/security/auth-apps/apple-passwords.png?v=177491522"
+              src="images/security/auth-apps/apple-passwords.png?v=202953911"
               alt="Apple Passwords"
               title="Apple Passwords"
               width="32"
@@ -904,8 +903,8 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=177491522"></script>
-  <script src="js/newsletter.js?v=177491522"></script>
-  <script src="js/share.js?v=177491522"></script>
+  <script src="js/site.js?v=202953911"></script>
+  <script src="js/newsletter.js?v=202953911"></script>
+  <script src="js/share.js?v=202953911"></script>
 </body>
 </html>

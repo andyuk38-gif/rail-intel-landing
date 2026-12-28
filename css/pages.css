@@ -3378,6 +3378,10 @@
   max-width: 1120px;
 }
 
+.container--showcase-xl {
+  max-width: min(72rem, 96vw);
+}
+
 .page-section--showcase {
   padding-top: 3rem;
 }
@@ -4205,6 +4209,118 @@
   min-width: 0;
   max-width: none;
   height: var(--shot-sidebar-stage-height);
+}
+
+/* Full-width gallery — Entra screenshots, mixed portrait + landscape */
+.shot-viewer--showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.shot-viewer--showcase .shot-viewer__partner {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+}
+
+.shot-viewer--showcase .shot-viewer__partner-content {
+  gap: 0.65rem;
+}
+
+.shot-viewer--showcase .shot-viewer__rail {
+  margin-bottom: 0;
+}
+
+.shot-viewer--showcase .shot-viewer__tiles {
+  grid-auto-columns: minmax(12rem, 1fr);
+}
+
+.shot-viewer--showcase .shot-viewer__tile {
+  min-height: 4.5rem;
+}
+
+.shot-viewer--showcase .shot-viewer__shell {
+  width: 100%;
+}
+
+.shot-viewer--showcase .shot-viewer__stage {
+  min-height: 16rem;
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shot-viewer--showcase .shot-viewer__frame.is-active {
+  width: 100%;
+}
+
+.shot-viewer--showcase .shot-viewer__frame-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.shot-viewer--showcase .shot-viewer__frame--portrait .shot-viewer__image {
+  width: auto;
+  max-width: min(100%, 26rem);
+  max-height: min(74vh, 40rem);
+}
+
+.shot-viewer--showcase .shot-viewer__frame:not(.shot-viewer__frame--portrait) .shot-viewer__image {
+  width: 100%;
+  max-width: min(100%, 42rem);
+  max-height: none;
+  object-fit: contain;
+}
+
+@media (min-width: 900px) {
+  .shot-viewer--showcase .shot-viewer__partner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem 1.35rem;
+    padding: 1.1rem 1.35rem;
+  }
+
+  .shot-viewer--showcase .shot-viewer__partner-content {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem 1.15rem;
+    align-items: start;
+  }
+
+  .shot-viewer--showcase .shot-viewer__partner-head {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem 1.15rem;
+    align-items: center;
+  }
+
+  .shot-viewer--showcase .shot-viewer__partner-body,
+  .shot-viewer--showcase .shot-viewer__partner-note {
+    grid-column: 2;
+  }
+
+  .shot-viewer--showcase .shot-viewer__partner-body {
+    margin-top: -0.35rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .shot-viewer--showcase .shot-viewer__stage {
+    min-height: min(62vh, 28rem);
+  }
+
+  .shot-viewer--showcase .shot-viewer__frame--portrait .shot-viewer__image {
+    max-width: min(100%, 17.5rem);
+    max-height: min(58vh, 26rem);
+  }
 }
 
 .shot-viewer__partner {

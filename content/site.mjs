@@ -2287,7 +2287,7 @@ export const security = {
     ],
     viewer: {
       shotGrid: "viewer",
-      viewerLayout: "sidebar",
+      viewerLayout: "showcase",
       viewerPartner: {
         kicker: "Enterprise identity",
         title: "Microsoft Entra ID",
@@ -2304,6 +2304,7 @@ export const security = {
             "When Entra sign-in is enabled, users enter the company code and choose Sign in with Microsoft.",
           step: "01",
           portrait: true,
+          scale: 1,
         },
         {
           src: "images/screens/main-sys/security-entra-microsoft-sign-in.png",
@@ -2311,6 +2312,7 @@ export const security = {
             "System administrators enable Microsoft sign-in and link the Entra Tenant ID in Administration → Security.",
           step: "02",
           portrait: false,
+          scale: 1,
         },
       ],
     },
