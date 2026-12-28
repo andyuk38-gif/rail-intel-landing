@@ -494,5 +494,13 @@
   "images/screens/cab-passes/pass-preview-actions-dark.png": {
     "width": 1024,
     "height": 221
+  },
+  "images/screens/main-sys/login-screen-entra-sso.png": {
+    "width": 560,
+    "height": 911
+  },
+  "images/screens/main-sys/security-entra-microsoft-sign-in.png": {
+    "width": 640,
+    "height": 420
   }
 }

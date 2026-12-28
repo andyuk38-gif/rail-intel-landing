@@ -143,10 +143,11 @@ export const staticPages = {
     ],
   },
   "security.html": {
-    title: "Rail Intel Security | Azure Hosting, 2FA & Access Control",
+    title: "Rail Intel Security | Entra ID, Azure Hosting, 2FA & Access Control",
     description:
-      "Rail Intel security: company-scoped tenants, role-based access, two-factor authentication and hosting on Microsoft Azure with encryption in transit and at rest.",
-    keywords: "rail software security, azure rail hosting, competency data protection",
+      "Rail Intel security: company-scoped tenants, Microsoft Entra ID sign-in, role-based access, two-factor authentication and hosting on Microsoft Azure with encryption in transit and at rest.",
+    keywords:
+      "rail software security, microsoft entra id sso, azure rail hosting, competency data protection",
     breadcrumbs: [
       { name: "Rail Intel", path: "/" },
       { name: "Security", path: "security.html" },

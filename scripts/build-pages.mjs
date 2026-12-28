@@ -3676,6 +3676,29 @@ function securityPage() {
           </li>`
     )
     .join("\n");
+  const entraMethods = security.entraId?.methods
+    ? security.entraId.methods
+        .map(
+          (item) => `          <li>
+            <strong>${esc(item.title)}</strong>
+            ${esc(item.body)}
+          </li>`
+        )
+        .join("\n")
+    : "";
+  const entraViewer = security.entraId?.viewer
+    ? renderViewerGallery(security.entraId.viewer, base)
+    : "";
+  const entraRules = security.entraId?.rules
+    ? security.entraId.rules
+        .map(
+          (step) => `          <li>
+            <h3>${esc(step.heading)}</h3>
+            <p>${esc(step.body)}</p>
+          </li>`
+        )
+        .join("\n")
+    : "";
   const methods = security.twoFactor.methods
     .map(
       (item) => `          <li>
@@ -3754,6 +3777,36 @@ ${accessItems}
         </ul>
       </div>
     </section>
+${
+  security.entraId
+    ? `
+    <section class="page-section page-section--viewer${security.entraId.leadFullWidth ? " page-section--wide" : ""}">
+      <div class="container container--showcase">
+        <div class="page-section__head${security.entraId.leadFullWidth ? " page-section__head--wide" : ""}">
+          <h2>${esc(security.entraId.heading)}</h2>
+          <p>${esc(security.entraId.lead)}</p>
+        </div>
+        <ul class="spec-list spec-list--split">
+${entraMethods}
+        </ul>
+${entraViewer}
+      </div>
+    </section>
+
+    <section class="page-section${security.entraId.governance?.leadFullWidth ? " page-section--wide" : ""}">
+      <div class="container">
+        <div class="page-section__head${security.entraId.governance?.leadFullWidth ? " page-section__head--wide" : ""}">
+          <h2>${esc(security.entraId.governance?.heading || "How Entra sign-in works")}</h2>
+          <p>${esc(security.entraId.governance?.lead || "Microsoft handles identity; Rail Intel decides whether that person is allowed into your competency data.")}</p>
+        </div>
+        <ol class="steps steps--three">
+${entraRules}
+        </ol>
+      </div>
+    </section>
+`
+    : ""
+}
 
     <section class="page-section page-section--viewer${security.twoFactor.leadFullWidth ? " page-section--wide" : ""}">
       <div class="container container--showcase">

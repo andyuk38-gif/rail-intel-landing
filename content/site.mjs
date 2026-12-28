@@ -2233,7 +2233,7 @@ export const security = {
   titleHtml:
     'Security built to <span class="hero-title__accent">protect</span> your data',
   lead:
-    "Rail Intel protects competency, medical and safety records with company-scoped access, two-factor authentication and hosting on Microsoft Azure.",
+    "Rail Intel protects competency, medical and safety records with company-scoped access, optional Microsoft Entra ID sign-in, two-factor authentication and hosting on Microsoft Azure.",
   heroIntro: {
     heading: "Security in practice",
     body: [
@@ -2246,7 +2246,7 @@ export const security = {
     items: [
       {
         title: "Company codes",
-        body: "Users sign in with a company code, email and password. Tenants stay isolated, one operator cannot see another’s records.",
+        body: "Users sign in with a company code, email and password — or with a Microsoft work account when Entra ID sign-in is enabled for that operator. Tenants stay isolated, one operator cannot see another’s records.",
       },
       {
         title: "Role-based permissions",
@@ -2259,6 +2259,79 @@ export const security = {
       {
         title: "Session tokens",
         body: "Successful authentication issues a signed session token. Credentials and tokens remain the responsibility of each user to safeguard.",
+      },
+    ],
+  },
+  entraId: {
+    heading: "Microsoft Entra ID sign-in",
+    leadFullWidth: true,
+    lead:
+      "For operators on Microsoft 365, Rail Intel can delegate primary sign-in to your organisation’s Entra ID directory. Microsoft proves the work account; Rail Intel still only admits people who already exist as users on that company code.",
+    methods: [
+      {
+        title: "Your tenant, your rules",
+        body: "A system administrator links your Entra Tenant ID to the company code and turns Microsoft sign-in on. Conditional Access, MFA and account policies you enforce in Microsoft 365 apply before a Rail Intel session is created.",
+      },
+      {
+        title: "Protects logins and data",
+        body: "Staff never share a Rail Intel password with Microsoft sign-in — they authenticate with the same work account they use for email and Teams. Sessions remain company-scoped and attributable to a named user.",
+      },
+      {
+        title: "No second Rail Intel challenge",
+        body: "After Microsoft successfully authenticates the work account, users are not asked again for the Rail Intel authenticator or an email verification code for that sign-in.",
+      },
+      {
+        title: "Email and password still available",
+        body: "Use email and password instead remains on the sign-in page for contractors, shared accounts or anyone not on your Microsoft tenant.",
+      },
+    ],
+    viewer: {
+      shotGrid: "viewer",
+      viewerLayout: "sidebar",
+      viewerPartner: {
+        kicker: "Enterprise identity",
+        title: "Microsoft Entra ID",
+        body:
+          "Entra ID is the Microsoft cloud directory behind Microsoft 365 and Azure. Rail Intel uses standard OpenID Connect sign-in against your tenant — we never store your users’ Microsoft passwords.",
+        logo: "images/security/entra-id.svg",
+        note:
+          "The person’s work email must already match a Rail Intel user on the same company code. Microsoft sign-in does not create accounts by itself.",
+      },
+      shots: [
+        {
+          src: "images/screens/main-sys/login-screen-entra-sso.png",
+          caption:
+            "When Entra sign-in is enabled, users enter the company code and choose Sign in with Microsoft.",
+          step: "01",
+          portrait: true,
+        },
+        {
+          src: "images/screens/main-sys/security-entra-microsoft-sign-in.png",
+          caption:
+            "System administrators enable Microsoft sign-in and link the Entra Tenant ID in Administration → Security.",
+          step: "02",
+          portrait: false,
+        },
+      ],
+    },
+    governance: {
+      heading: "How Entra sign-in works",
+      leadFullWidth: true,
+      lead:
+        "Microsoft handles identity; Rail Intel decides whether that person is allowed into your competency data.",
+    },
+    rules: [
+      {
+        heading: "Enable for your company",
+        body: "From Administration → Security, a system administrator selects the company, turns on Allow sign in with Microsoft and saves your Entra Tenant ID from the customer’s Microsoft Entra overview.",
+      },
+      {
+        heading: "User chooses Microsoft on the sign-in page",
+        body: "The user enters the company code on the Rail Intel login page and selects Sign in with Microsoft. They are redirected to Microsoft’s hosted sign-in for your tenant.",
+      },
+      {
+        heading: "Rail Intel issues a scoped session",
+        body: "After Microsoft returns a verified work account, Rail Intel matches the email to an existing user on that company code and issues a signed session token. Unknown emails cannot self-register through SSO.",
       },
     ],
   },
@@ -2387,7 +2460,7 @@ export const security = {
   },
   closing: {
     heading: "Questions about security?",
-    lead: "We can walk through 2FA policy, Azure regions and how access is controlled for your company before you go live.",
+    lead: "We can walk through Entra ID, 2FA policy, Azure regions and how access is controlled for your company before you go live.",
   },
   heroAside: {
     eyebrow: "Cloud hosting",

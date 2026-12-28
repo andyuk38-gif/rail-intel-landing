@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none" role="img" aria-label="Microsoft Entra ID">
+  <rect width="72" height="72" rx="16" fill="#0078D4"/>
+  <path fill="#fff" d="M36 14c-8.8 0-16 7.2-16 16v4h-5.2c-1.5 0-2.6 1.3-2.2 2.7l3.4 12.2A5 5 0 0 0 20.8 52h22.4a5 5 0 0 0 4.8-3.1l3.4-12.2c.4-1.4-.7-2.7-2.2-2.7H52v-4c0-8.8-7.2-16-16-16Z" opacity=".95"/>
+  <circle cx="36" cy="30" r="6.5" fill="#0078D4"/>
+</svg>

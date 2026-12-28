@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rail Intel Security | Azure Hosting, 2FA &amp; Access Control</title>
-  <meta name="description" content="Rail Intel security: company-scoped tenants, role-based access, two-factor authentication and hosting on Microsoft Azure with encryption in transit and at rest." />
+  <title>Rail Intel Security | Entra ID, Azure Hosting, 2FA &amp; Access Control</title>
+  <meta name="description" content="Rail Intel security: company-scoped tenants, Microsoft Entra ID sign-in, role-based access, two-factor authentication and hosting on Microsoft Azure with encryption in transit and at rest." />
   <meta name="robots" content="index, follow" />
-  <meta name="keywords" content="rail software security, azure rail hosting, competency data protection" />
+  <meta name="keywords" content="rail software security, microsoft entra id sso, azure rail hosting, competency data protection" />
   <link rel="canonical" href="https://railintel.co.uk/security.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Rail Intel" />
-  <meta property="og:title" content="Rail Intel Security | Azure Hosting, 2FA &amp; Access Control" />
-  <meta property="og:description" content="Rail Intel security: company-scoped tenants, role-based access, two-factor authentication and hosting on Microsoft Azure with encryption in transit and at rest." />
+  <meta property="og:title" content="Rail Intel Security | Entra ID, Azure Hosting, 2FA &amp; Access Control" />
+  <meta property="og:description" content="Rail Intel security: company-scoped tenants, Microsoft Entra ID sign-in, role-based access, two-factor authentication and hosting on Microsoft Azure with encryption in transit and at rest." />
   <meta property="og:url" content="https://railintel.co.uk/security.html" />
   <meta property="og:image" content="https://railintel.co.uk/images/share/og-card.jpg" />
   <meta property="og:image:secure_url" content="https://railintel.co.uk/images/share/og-card.jpg" />
@@ -21,10 +21,10 @@
   <meta property="og:image:alt" content="Rail Intel. Intelligent products for rail operations." />
   <meta property="og:locale" content="en_GB" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Rail Intel Security | Azure Hosting, 2FA &amp; Access Control" />
-  <meta name="twitter:description" content="Rail Intel security: company-scoped tenants, role-based access, two-factor authentication and hosting on Microsoft Azure with encryption in transit and at rest." />
+  <meta name="twitter:title" content="Rail Intel Security | Entra ID, Azure Hosting, 2FA &amp; Access Control" />
+  <meta name="twitter:description" content="Rail Intel security: company-scoped tenants, Microsoft Entra ID sign-in, role-based access, two-factor authentication and hosting on Microsoft Azure with encryption in transit and at rest." />
   <meta name="twitter:image" content="https://railintel.co.uk/images/share/og-card.jpg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Rail Intel Security | Azure Hosting, 2FA & Access Control","description":"Rail Intel security: company-scoped tenants, role-based access, two-factor authentication and hosting on Microsoft Azure with encryption in transit and at rest.","url":"https://railintel.co.uk/security.html","isPartOf":{"@type":"WebSite","name":"Rail Intel","url":"https://railintel.co.uk"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Rail Intel Security | Entra ID, Azure Hosting, 2FA & Access Control","description":"Rail Intel security: company-scoped tenants, Microsoft Entra ID sign-in, role-based access, two-factor authentication and hosting on Microsoft Azure with encryption in transit and at rest.","url":"https://railintel.co.uk/security.html","isPartOf":{"@type":"WebSite","name":"Rail Intel","url":"https://railintel.co.uk"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rail Intel","item":"https://railintel.co.uk/"},{"@type":"ListItem","position":2,"name":"Security","item":"https://railintel.co.uk/security.html"}]}</script>
   <meta name="site-admin-api" content="/5473/api" />
   <meta name="cms-api" content="https://cms.railintel.co.uk/api" />
@@ -310,7 +310,7 @@
           <div class="page-hero__copy">
             <p class="breadcrumb"><a href="/">Rail Intel</a> / Security</p>
             <h1 class="page-title">Security built to <span class="hero-title__accent">protect</span> your data</h1>
-            <p class="page-lead">Rail Intel protects competency, medical and safety records with company-scoped access, two-factor authentication and hosting on Microsoft Azure.</p>
+            <p class="page-lead">Rail Intel protects competency, medical and safety records with company-scoped access, optional Microsoft Entra ID sign-in, two-factor authentication and hosting on Microsoft Azure.</p>
 
           <div class="page-hero__intro">
             <h2 class="page-hero__intro-title">Security in practice</h2>
@@ -356,7 +356,7 @@
         <ul class="spec-list">
           <li>
             <strong>Company codes</strong>
-            Users sign in with a company code, email and password. Tenants stay isolated, one operator cannot see another’s records.
+            Users sign in with a company code, email and password — or with a Microsoft work account when Entra ID sign-in is enabled for that operator. Tenants stay isolated, one operator cannot see another’s records.
           </li>
           <li>
             <strong>Role-based permissions</strong>
@@ -373,6 +373,160 @@
         </ul>
       </div>
     </section>
+
+    <section class="page-section page-section--viewer page-section--wide">
+      <div class="container container--showcase">
+        <div class="page-section__head page-section__head--wide">
+          <h2>Microsoft Entra ID sign-in</h2>
+          <p>For operators on Microsoft 365, Rail Intel can delegate primary sign-in to your organisation’s Entra ID directory. Microsoft proves the work account; Rail Intel still only admits people who already exist as users on that company code.</p>
+        </div>
+        <ul class="spec-list spec-list--split">
+          <li>
+            <strong>Your tenant, your rules</strong>
+            A system administrator links your Entra Tenant ID to the company code and turns Microsoft sign-in on. Conditional Access, MFA and account policies you enforce in Microsoft 365 apply before a Rail Intel session is created.
+          </li>
+          <li>
+            <strong>Protects logins and data</strong>
+            Staff never share a Rail Intel password with Microsoft sign-in — they authenticate with the same work account they use for email and Teams. Sessions remain company-scoped and attributable to a named user.
+          </li>
+          <li>
+            <strong>No second Rail Intel challenge</strong>
+            After Microsoft successfully authenticates the work account, users are not asked again for the Rail Intel authenticator or an email verification code for that sign-in.
+          </li>
+          <li>
+            <strong>Email and password still available</strong>
+            Use email and password instead remains on the sign-in page for contractors, shared accounts or anyone not on your Microsoft tenant.
+          </li>
+        </ul>
+      <div class="shot-viewer reveal shot-viewer--sidebar" data-shot-viewer data-shot-count="2" tabindex="0">
+        <div class="shot-viewer__cluster">
+        <div class="shot-viewer__rail">
+          <button type="button" class="shot-viewer__nav" data-shot-viewer-prev aria-label="Previous screenshot">
+            <span aria-hidden="true">↑</span>
+          </button>
+          <div class="shot-viewer__tiles" data-shot-viewer-tiles role="tablist" aria-label="Screenshots">
+            <button
+              type="button"
+              class="shot-viewer__tile is-active"
+              data-shot-viewer-tile="0"
+              role="tab"
+              aria-label="When Entra sign-in is enabled, users enter the company code and choose Sign in with Microsoft."
+              aria-selected="true"
+            >
+              <span class="shot-viewer__tile-step">01</span>
+              <span class="shot-viewer__tile-label">When Entra sign-in is enabled, users enter the company code and choose Sign in with Microsoft.</span>
+              <span class="shot-viewer__tile-progress" data-shot-viewer-tile-progress aria-hidden="true"></span>
+            </button>
+            <button
+              type="button"
+              class="shot-viewer__tile"
+              data-shot-viewer-tile="1"
+              role="tab"
+              aria-label="System administrators enable Microsoft sign-in and link the Entra Tenant ID in Administration → Security."
+              aria-selected="false"
+            >
+              <span class="shot-viewer__tile-step">02</span>
+              <span class="shot-viewer__tile-label">System administrators enable Microsoft sign-in and link the Entra Tenant ID in Administration → Security.</span>
+              <span class="shot-viewer__tile-progress" data-shot-viewer-tile-progress aria-hidden="true"></span>
+            </button>
+          </div>
+          <button type="button" class="shot-viewer__nav" data-shot-viewer-next aria-label="Next screenshot">
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+        <div class="shot-viewer__shell">
+          <div class="shot-viewer__glow" aria-hidden="true"></div>
+          <div class="shot-viewer__stage" data-shot-viewer-stage>
+        <figure
+          class="shot-viewer__frame is-active shot-viewer__frame--portrait"
+          data-shot-viewer-frame
+          data-shot-viewer-label="When Entra sign-in is enabled, users enter the company code and choose Sign in with Microsoft."
+          aria-hidden="false"
+        >
+          <div class="shot-viewer__frame-inner">
+            <img
+              class="shot-viewer__image"
+              src="images/screens/main-sys/login-screen-entra-sso.png?v=177491522"
+              alt="When Entra sign-in is enabled, users enter the company code and choose Sign in with Microsoft."
+              width="280"
+              height="456"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </figure>
+        <figure
+          class="shot-viewer__frame"
+          data-shot-viewer-frame
+          data-shot-viewer-label="System administrators enable Microsoft sign-in and link the Entra Tenant ID in Administration → Security."
+          aria-hidden="true"
+        >
+          <div class="shot-viewer__frame-inner">
+            <img
+              class="shot-viewer__image"
+              src="images/screens/main-sys/security-entra-microsoft-sign-in.png?v=177491522"
+              alt="System administrators enable Microsoft sign-in and link the Entra Tenant ID in Administration → Security."
+              width="320"
+              height="210"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </figure>
+          </div>
+        </div>
+        </div>
+        <aside class="shot-viewer__partner" aria-label="Microsoft Entra ID">
+          <div class="shot-viewer__partner-content">
+            <div class="shot-viewer__partner-head">
+              <div class="shot-viewer__partner-mark">
+                <img
+                  src="images/security/entra-id.svg?v=177491522"
+                  alt=""
+                  width="72"
+                  height="72"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="shot-viewer__partner-intro">
+                <p class="shot-viewer__partner-kicker">Enterprise identity</p>
+                <h3 class="shot-viewer__partner-title">Microsoft Entra ID</h3>
+              </div>
+            </div>
+            <p class="shot-viewer__partner-body">Entra ID is the Microsoft cloud directory behind Microsoft 365 and Azure. Rail Intel uses standard OpenID Connect sign-in against your tenant — we never store your users’ Microsoft passwords.</p>
+
+            <p class="shot-viewer__partner-note">The person’s work email must already match a Rail Intel user on the same company code. Microsoft sign-in does not create accounts by itself.</p>
+          </div>
+
+        </aside>
+      </div>
+      </div>
+    </section>
+
+    <section class="page-section page-section--wide">
+      <div class="container">
+        <div class="page-section__head page-section__head--wide">
+          <h2>How Entra sign-in works</h2>
+          <p>Microsoft handles identity; Rail Intel decides whether that person is allowed into your competency data.</p>
+        </div>
+        <ol class="steps steps--three">
+          <li>
+            <h3>Enable for your company</h3>
+            <p>From Administration → Security, a system administrator selects the company, turns on Allow sign in with Microsoft and saves your Entra Tenant ID from the customer’s Microsoft Entra overview.</p>
+          </li>
+          <li>
+            <h3>User chooses Microsoft on the sign-in page</h3>
+            <p>The user enters the company code on the Rail Intel login page and selects Sign in with Microsoft. They are redirected to Microsoft’s hosted sign-in for your tenant.</p>
+          </li>
+          <li>
+            <h3>Rail Intel issues a scoped session</h3>
+            <p>After Microsoft returns a verified work account, Rail Intel matches the email to an existing user on that company code and issues a signed session token. Unknown emails cannot self-register through SSO.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
 
     <section class="page-section page-section--viewer page-section--wide">
       <div class="container container--showcase">
@@ -664,7 +818,7 @@
       <div class="container">
         <div class="page-section__head">
           <h2>Questions about security?</h2>
-          <p>We can walk through 2FA policy, Azure regions and how access is controlled for your company before you go live.</p>
+          <p>We can walk through Entra ID, 2FA policy, Azure regions and how access is controlled for your company before you go live.</p>
         </div>
         <div class="page-actions">
           <a href="get-started.html" class="btn btn-primary btn-lg">Get started</a>
